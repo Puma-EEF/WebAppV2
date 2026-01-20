@@ -1,5 +1,28 @@
 /**
+ * Species Type Definitions
+ * 
+ * TypeScript type for Pokemon species data structure.
+ * Represents the complete characteristics of a Pokemon including stats,
+ * types, abilities, and Pokedex information.
+ * 
+ * @module lib/types/species
+ * 
+ * ## Data Source
+ * Corresponds to species.json data file structure.
+ * 
+ * ## Usage
+ * This type is used throughout the app for Pokemon data:
+ * - Pokedex filtering and display
+ * - Fusion calculations (provides base stats)
+ * - Evolution chain lookups
+ * - Type effectiveness calculations
+ */
+
+/**
  * Represents a Pokemon species with all its base stats and characteristics
+ * 
+ * Contains both game mechanics data (stats, types, abilities) and
+ * presentation data (names, descriptions, categories).
  */
 export type Species = {
   /** Unique National Pokedex number */

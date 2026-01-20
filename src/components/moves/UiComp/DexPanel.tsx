@@ -1,18 +1,47 @@
+/**
+ * Pokedex Panel Component
+ * 
+ * Split-panel layout displaying filtered Pokemon list and selected Pokemon details.
+ * Main container for Pokedex browsing experience.
+ * 
+ * @module components/UiComp/DexPanel
+ * 
+ * ## Layout
+ * - **Left Panel (380px):** Scrollable list of filtered Pokemon with sprites and basic info
+ * - **Right Panel (flex):** Detailed view of selected Pokemon
+ * 
+ * ## Features
+ * - Interactive Pokemon selection with visual feedback
+ * - Result count display
+ * - Sprite preview in list
+ * - Click to select and view details
+ * - Optional "Add to Box" button integration
+ * 
+ * @example
+ * <DexPanel 
+ *   filtered={filteredPokemon}
+ *   selectedId={selectedId}
+ *   onSelectPokemon={setSelectedId}
+ * >
+ *   {selectedId && <BaseInfoBox selected={pokemon} />}
+ * </DexPanel>
+ */
 import { useState } from "react";
 import type { Species } from "../../../lib/types/species";
 
 interface PokedexProps {
+  /** Array of Pokemon to display after filtering */
   filtered: Species[];
+  /** Optional callback when adding Pokemon to box storage */
   onAddToBox?: (speciesId: number) => void;
+  /** Currently selected Pokemon ID */
   selectedId?: number | null;
+  /** Callback when a Pokemon is selected */
   onSelectPokemon?: (speciesId: number) => void;
+  /** Detail panel content (typically BaseInfoBox) */
   children?: React.ReactNode;
 }
 
-/**
- * Main Dex Panel UI
- * Displays a list of Pokemon from the Pokedex that can be filtered through
- */
 export default function DexPanel(props: PokedexProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const { filtered, selectedId, onSelectPokemon } = props;

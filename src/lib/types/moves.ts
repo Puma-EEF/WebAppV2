@@ -1,5 +1,31 @@
 /**
+ * Move Type Definitions
+ * 
+ * TypeScript type for Pokemon move data structure.
+ * Represents complete move information including battle properties and descriptions.
+ * 
+ * @module lib/types/moves
+ * 
+ * ## Data Source
+ * Corresponds to moves.json data file structure.
+ * 
+ * ## Move Categories
+ * - **Physical:** Uses Attack and Defense stats
+ * - **Special:** Uses Special Attack and Special Defense stats  
+ * - **Status:** Non-damaging moves (power = 0)
+ * 
+ * ## Usage
+ * - Learnset displays
+ * - Move filtering in Pokedex
+ * - Fusion learnset merging
+ * - Battle calculations (when implemented)
+ */
+
+/**
  * Represents a Pokemon move with all its battle properties
+ * 
+ * Contains both mechanical data (power, accuracy, PP) and
+ * descriptive information (name, type, effect description).
  */
 export type Move = {
   /** Unique identifier for the move */

@@ -1,10 +1,31 @@
+/**
+ * Pokemon Sprite Component
+ * 
+ * Displays a single Pokemon's sprite with automatic fallback handling.
+ * Uses lazy loading for performance and pixelated rendering for crisp pixel art.
+ * 
+ * @module components/PokemonSprite
+ * 
+ * ## Features
+ * - Automatic error handling with placeholder fallback
+ * - Lazy loading for better performance
+ * - Pixelated rendering to preserve pixel art quality
+ * - Configurable size and styling
+ * 
+ * @example
+ * <PokemonSprite id={1} name="Bulbasaur" size={64} />
+ */
 import { useMemo, useState } from "react";
 import { getBaseSpriteUrl } from "../utils/sprites";
 
 type Props = {
+  /** Pokemon's numeric ID (Dex number) */
   id: number;
+  /** Pokemon's name for alt text accessibility */
   name: string;
+  /** Sprite size in pixels (default: 48) */
   size?: number;
+  /** Additional CSS class names */
   className?: string;
 };
 

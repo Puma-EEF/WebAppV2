@@ -1,3 +1,34 @@
+/**
+ * Learnset Viewer Component
+ * 
+ * Comprehensive display of all moves a Pokemon can learn, organized by learning method.
+ * Provides collapsible sections for each category with move details on hover.
+ * 
+ * @module components/moves/LearnsetViewer
+ * 
+ * ## Learning Methods
+ * - **Level-up:** Moves learned by leveling (shows level requirement)
+ * - **TM:** Technical Machine moves
+ * - **HM:** Hidden Machine moves  
+ * - **Tutor:** Move Tutor exclusive moves
+ * - **Egg:** Egg moves (breeding only)
+ * 
+ * ## Features
+ * - Collapsible sections for each learning method
+ * - Shows move count per category
+ * - Total unique moves count
+ * - Interactive move rows with hover details
+ * - Level requirements for level-up moves
+ * - Configurable default open/closed sections
+ * 
+ * @example
+ * <LearnsetViewer 
+ *   learnset={bulbasaurLearnset}
+ *   movesByInternal={moveLookup}
+ *   defaultOpen={{ levelUp: true }}
+ *   showUniqueCount
+ * />
+ */
 import type { Move } from "../../lib/types/moves";
 import MoveRowHover from "./MoveRowHover";
 import type { Learnset } from "../../lib/types/learnset";
@@ -7,19 +38,34 @@ import type { Learnset } from "../../lib/types/learnset";
  * This is the processed/transformed version of raw Learnset data
  */
 type NormalizedLearnset = {
+  /** Level-up moves with level requirements */
   levelUp: Array<{ level: number; move: string }>;
+  /** TM moves (internal names) */
   tm: string[];
+  /** HM moves (internal names) */
   hm: string[];
+  /** Move Tutor moves (internal names) */
   tutor: string[];
+  /** Egg moves (internal names) */
   egg: string[];
+  /** All unique moves combined (deduplicated) */
   allMoves: string[];
 };
 
+/**
+ * Split pipe-delimited string into array of trimmed strings
+ */
 function splitList(s: string): string[] {
   if (!s) return [];
   return s.split("|").map((x) => x.trim()).filter(Boolean);
 }
 
+/**
+ * Parse level-up learnset string into structured array
+ * 
+ * @param s - Format: "level:MOVE|level:MOVE|..."
+ * @returns Array of {level, move} objects
+ */
 function parseLevelUp(s: string): Array<{ level: number; move: string }> {
   if (!s) return [];
   return s
@@ -61,22 +107,35 @@ function normalizeLearnset(ls: Learnset): NormalizedLearnset {
  * Props for LearnsetViewer component
  */
 type Props = {
+  /** Pokemon's learnset data */
   learnset: Learnset;
-  movesByInternal: Map<string, Move>; // Lookup map: InternalName -> Move details
-  defaultOpen?: Partial<Record<"levelUp" | "tm" | "hm" | "tutor" | "egg", boolean>>; // Which sections are expanded by default
-  showUniqueCount?: boolean; // Display total unique moves count
-  title?: string; // Optional title for the learnset section
+  /** Lookup map for move details by internal name */
+  movesByInternal: Map<string, Move>;
+  /** Which sections are expanded by default */
+  defaultOpen?: Partial<Record<"levelUp" | "tm" | "hm" | "tutor" | "egg", boolean>>;
+  /** Display total unique moves count */
+  showUniqueCount?: boolean;
+  /** Optional title for the learnset section */
+  title?: string;
 };
 
+/**
+ * Collapsible section component for move categories
+ * Displays section title with move count and expandable content
+ */
 function Section({
   label,
   count,
   defaultOpen,
   children,
 }: {
+  /** Section title (e.g., "Level-up Moves") */
   label: string;
+  /** Number of moves in this category */
   count: number;
+  /** Whether section is expanded by default */
   defaultOpen: boolean;
+  /** Move list content */
   children: React.ReactNode;
 }) {
   return (
@@ -91,7 +150,17 @@ function Section({
 
 /**
  * Displays a Pokemon's complete learnset organized by learning method
- * Shows Level-up, TM, HM, Move Tutor, and Egg moves in collapsible sections
+ * 
+ * Shows all moves in collapsible sections:
+ * - Level-up moves (sorted by level, then alphabetically)
+ * - TM moves
+ * - HM moves
+ * - Move Tutor moves
+ * - Egg moves
+ * 
+ * Each move row shows detailed information on hover including:
+ * - Type, category, power, accuracy, PP
+ * - Effect description
  */
 export default function LearnsetViewer({
   learnset,

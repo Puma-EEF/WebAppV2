@@ -1,12 +1,36 @@
+/**
+ * Move Row with Hover Details Component
+ * 
+ * Interactive move display that shows expanded details on hover.
+ * Used in learnset viewers to display move information efficiently.
+ * 
+ * @module components/moves/MoveRowHover
+ * 
+ * ## Features
+ * - Compact row display with essential info (name, type, category)
+ * - Hover popup with full details (power, accuracy, PP, effect)
+ * - Optional level prefix for level-up moves
+ * - Compact mode for dense lists
+ * 
+ * @example
+ * <MoveRowHover move={tackle} prefix="Lv 1:" />
+ * <MoveRowHover move={surf} compact />
+ */
 import { useState } from "react";
 import type { Move } from "../../lib/types/moves";
 
 type Props = {
+  /** Move data to display */
   move: Move;
-  prefix?: string; // e.g. "Lv 12:"
+  /** Optional prefix text (e.g., "Lv 12:" for level-up moves) */
+  prefix?: string;
+  /** Compact mode with reduced padding */
   compact?: boolean;
 };
 
+/**
+ * Format stat value for display, showing em dash for missing values
+ */
 function stat(v: number | string | null | undefined) {
   if (v === null || v === undefined) return "—";
   if (typeof v === "string" && v.trim() === "") return "—";

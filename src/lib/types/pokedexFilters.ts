@@ -1,3 +1,30 @@
+/**
+ * Pokedex Filter Type Definitions
+ * 
+ * TypeScript types for Pokedex filtering and sorting state management.
+ * Defines the complete filter criteria and control structure.
+ * 
+ * @module lib/types/pokedexFilters
+ * 
+ * ## Filter System
+ * Two-stage filtering approach:
+ * 
+ * **Stage 1: Criteria Filters**
+ * - Name search
+ * - Type combinations
+ * - Ability matching
+ * - Move matching
+ * - Rarity exclusions
+ * 
+ * **Stage 2: Result Processing**
+ * - Sorting by stat or Dex number
+ * - Sort direction (ascending/descending)
+ * 
+ * ## State Management
+ * Uses individual state setters for each filter to enable
+ * granular updates without re-rendering entire filter UI.
+ */
+
 /** Sorting criteria for Pokemon (DEX=Pokedex number, stats, or BST=Base Stat Total) */
 export type SortBy = "DEX" | "HP" | "ATK" | "DEF" | "SPA" | "SPD" | "SPE" | "BST";
 
@@ -5,8 +32,28 @@ export type SortBy = "DEX" | "HP" | "ATK" | "DEF" | "SPA" | "SPD" | "SPE" | "BST
 export type SortDir = "asc" | "desc";
 
 /**
- * State management for Pokedex filtering and sorting functionality
- * Uses a two-stage filter system for comprehensive Pokemon searches
+ * Complete state structure for Pokedex filtering and sorting
+ * 
+ * Manages all filter criteria with getter/setter pairs.
+ * Designed for use with React state management (e.g., useState hooks).
+ * 
+ * ## Structure Pattern
+ * Each filter follows the pattern:
+ * - `filterName`: Current value
+ * - `setFilterName`: Setter function
+ * 
+ * This enables direct binding to React state and clean component props.
+ * 
+ * @example
+ * const [nameQuery, setNameQuery] = useState("");
+ * const [sortBy, setSortBy] = useState<SortBy>("DEX");
+ * // ... etc
+ * 
+ * const filterState: PokedexFiltersState = {
+ *   nameQuery, setNameQuery,
+ *   sortBy, setSortBy,
+ *   // ... all other filters
+ * };
  */
 export type PokedexFiltersState = {
   // === Stage 1: Basic Filters ===

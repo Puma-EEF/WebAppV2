@@ -1,7 +1,35 @@
+/**
+ * Sprite URL Utilities
+ * 
+ * Helper functions for constructing sprite image paths.
+ * Centralizes sprite path logic for easy maintenance.
+ * 
+ * @module utils/sprites
+ */
+
+/**
+ * Get the URL for a base Pokemon sprite
+ * 
+ * @param id - Pokemon's Dex number
+ * @returns URL path to sprite image
+ * 
+ * @example
+ * getBaseSpriteUrl(1) // "/sprites/base/1.png"
+ */
 export function getBaseSpriteUrl(id: number) {
   return `/sprites/base/${id}.png`;
 }
 
+/**
+ * Get the URL for a fusion Pokemon sprite
+ * 
+ * @param headId - Head Pokemon's Dex number
+ * @param bodyId - Body Pokemon's Dex number  
+ * @returns URL path to fusion sprite image
+ * 
+ * @example
+ * getFusionSpriteUrl(1, 4) // "/sprites/fusions/1.4.png"
+ */
 export function getFusionSpriteUrl(headId: number, bodyId: number) {
   return `/sprites/fusions/${headId}.${bodyId}.png`;
 }

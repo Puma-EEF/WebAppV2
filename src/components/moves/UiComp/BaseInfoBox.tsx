@@ -1,5 +1,30 @@
-/**render base pokemon info box
+/**
+ * Base Pokemon Info Box Component
  * 
+ * Comprehensive display panel for individual Pokemon details.
+ * Shows sprites, stats, types, abilities, evolution chain, and complete learnset.
+ * 
+ * @module components/UiComp/BaseInfoBox
+ * 
+ * ## Displayed Information
+ * - Pokemon sprite with fusion preview grid
+ * - Base stats (HP, ATK, DEF, SPA, SPD, SPE, BST)
+ * - Type(s) with icons
+ * - All abilities (including hidden) with descriptions
+ * - Evolution chain with conditions
+ * - Complete learnset organized by method:
+ *   - Level-up moves (with level requirements)
+ *   - TM/HM moves
+ *   - Tutor moves
+ *   - Egg moves
+ * 
+ * @example
+ * <BaseInfoBox 
+ *   selected={bulbasaur} 
+ *   learnsets={allLearnsets}
+ *   moves={allMoves}
+ *   speciesList={allSpecies}
+ * />
  */
 
 import React, { useMemo } from "react";

@@ -1,3 +1,16 @@
+/**
+ * Key-Value Display Row Component
+ * 
+ * Simple two-column layout for displaying labeled data.
+ * Used throughout info panels for consistent key-value pair formatting.
+ * 
+ * @param k - Label text (left column)
+ * @param v - Value content (right column, accepts any React node)
+ * 
+ * @example
+ * <KeyValueRow k="Type" v={<span>Fire/Flying</span>} />
+ * <KeyValueRow k="HP" v={78} />
+ */
 export default function KeyValueRow({
   k,
   v,

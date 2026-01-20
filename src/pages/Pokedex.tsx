@@ -1,3 +1,40 @@
+/**
+ * Pokedex Page Component
+ * 
+ * Main Pokedex interface with advanced filtering, sorting, and detailed Pokemon views.
+ * Provides comprehensive Pokemon browsing experience with real-time filtering.
+ * 
+ * @module pages/Pokedex
+ * 
+ * ## Features
+ * - **Multi-criteria Filtering:**
+ *   - Name search (partial matching)
+ *   - Type combination filtering
+ *   - Ability and move search
+ *   - Legendary/sub-legendary exclusion
+ * 
+ * - **Flexible Sorting:**
+ *   - By Dex number, stats (HP/ATK/DEF/SPA/SPD/SPE), or BST
+ *   - Ascending or descending order
+ * 
+ * - **Detailed Views:**
+ *   - Complete stat breakdown
+ *   - Full learnset with all learning methods
+ *   - Evolution chains
+ *   - Ability descriptions
+ * 
+ * ## Data Sources
+ * Loads all game data from JSON files:
+ * - 501+ Pokemon species
+ * - 800+ moves
+ * - 200+ abilities  
+ * - Complete learnset data
+ * 
+ * ## Performance
+ * - Filter engine created once with useMemo
+ * - Filtered results memoized and only recalculate when filters change
+ * - Efficient O(1) lookups for moves and abilities
+ */
 import { useState, useMemo } from "react";
 import PokedexFilterBar from "../components/moves/UiComp/PokedexFilterBar";
 import { createPokedexFilterEngine } from "../lib/pokedex/filterEngine";

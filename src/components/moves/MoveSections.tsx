@@ -1,3 +1,25 @@
+/**
+ * Move List Section Component
+ * 
+ * Collapsible section displaying a categorized list of moves.
+ * Used to organize moves by learning method (TM, HM, Tutor, Egg).
+ * 
+ * @module components/moves/MoveSections
+ * 
+ * ## Features
+ * - Collapsible details/summary for better space management
+ * - Shows move count in section header
+ * - Compact move rows for efficient display
+ * - Optional default open state
+ * 
+ * @example
+ * <MoveList 
+ *   title="TM Moves" 
+ *   moves={tmMoves} 
+ *   movesByInternal={moveLookup}
+ *   defaultOpen
+ * />
+ */
 import type { Move } from "../../lib/types/moves";
 import MoveRowHover from "./MoveRowHover";
 
@@ -9,9 +31,13 @@ export function MoveList({
   movesByInternal,
   defaultOpen = false,
 }: {
+  /** Section title (e.g., "TM Moves", "Egg Moves") */
   title: string;
+  /** Array of move internal names to display */
   moves: string[];
+  /** Map for looking up move data by internal name */
   movesByInternal: MovesByInternal;
+  /** Whether section is expanded by default */
   defaultOpen?: boolean;
 }) {
   return (
