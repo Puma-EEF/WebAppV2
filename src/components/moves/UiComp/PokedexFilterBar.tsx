@@ -69,19 +69,37 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
   }, []);
 
   return (
-    <div style={{ borderBottom: "1px solid #ddd", padding: 10 }}>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+    <div style={{ 
+      borderBottom: "1px solid #ddd", 
+      padding: "10px 20px",
+      background: "white"
+    }}>
+      <div style={{ 
+        display: "flex", 
+        gap: 10, 
+        flexWrap: "wrap", 
+        alignItems: "center" 
+      }}>
         <input
           value={props.nameQuery}
           onChange={(e) => props.setNameQuery(e.target.value)}
           placeholder="Name / InternalName…"
-          style={{ padding: 10, minWidth: 220 }}
+          style={{ 
+            padding: 10, 
+            minWidth: 220,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         />
 
         <select
           value={props.typeA}
           onChange={(e) => props.setTypeA(e.target.value)}
-          style={{ padding: 10 }}
+          style={{ 
+            padding: 10,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         >
           {allTypes.map((t) => (
             <option key={t} value={t}>{t}</option>
@@ -91,7 +109,11 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
         <select
           value={props.typeB}
           onChange={(e) => props.setTypeB(e.target.value)}
-          style={{ padding: 10 }}
+          style={{ 
+            padding: 10,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
           disabled={props.typeA === "ANY"}
           title={props.typeA === "ANY" ? "Select Type A first" : ""}
         >
@@ -106,7 +128,12 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
           onChange={(e) => props.setAbilityText(e.target.value)}
           list="abilities-datalist"
           placeholder="Ability…"
-          style={{ padding: 10, minWidth: 180 }}
+          style={{ 
+            padding: 10, 
+            minWidth: 180,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         />
 
         <input
@@ -114,7 +141,12 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
           onChange={(e) => props.setMoveText(e.target.value)}
           list="moves-datalist"
           placeholder="Move…"
-          style={{ padding: 10, minWidth: 180 }}
+          style={{ 
+            padding: 10, 
+            minWidth: 180,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         />
 
         <datalist id="abilities-datalist">
@@ -125,11 +157,19 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
           {movesList.map((m) => <option key={m.ID} value={m.Name} />)}
         </datalist>
 
-        <span style={{ opacity: 0.75 }}>Apply to:</span>
+        <span style={{ opacity: 0.75, fontSize: 14 }}>Apply to:</span>
         <button
           type="button"
           onClick={() => props.setFilterTarget("pokedex")}
           aria-pressed={props.filterTarget === "pokedex"}
+          style={{
+            padding: "8px 12px",
+            border: "1px solid #ddd",
+            borderRadius: 6,
+            background: props.filterTarget === "pokedex" ? "#f3f3f3" : "white",
+            cursor: "pointer",
+            fontWeight: props.filterTarget === "pokedex" ? 800 : 400
+          }}
         >
           Pokedex
         </button>
@@ -137,16 +177,34 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
           type="button"
           onClick={() => props.setFilterTarget("box")}
           aria-pressed={props.filterTarget === "box"}
+          style={{
+            padding: "8px 12px",
+            border: "1px solid #ddd",
+            borderRadius: 6,
+            background: props.filterTarget === "box" ? "#f3f3f3" : "white",
+            cursor: "pointer",
+            fontWeight: props.filterTarget === "box" ? 800 : 400
+          }}
         >
           Box
         </button>
       </div>
 
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginTop: 10 }}>
+      <div style={{ 
+        display: "flex", 
+        gap: 10, 
+        flexWrap: "wrap", 
+        alignItems: "center", 
+        marginTop: 10 
+      }}>
         <select
           value={props.sortBy}
           onChange={(e) => props.setSortBy(e.target.value as SortBy)}
-          style={{ padding: 10 }}
+          style={{ 
+            padding: 10,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         >
           <option value="DEX">Dex #</option>
           <option value="HP">HP</option>
@@ -161,13 +219,23 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
         <select
           value={props.sortDir}
           onChange={(e) => props.setSortDir(e.target.value as SortDir)}
-          style={{ padding: 10 }}
+          style={{ 
+            padding: 10,
+            border: "1px solid #ddd",
+            borderRadius: 6
+          }}
         >
           <option value="asc">Asc</option>
           <option value="desc">Desc</option>
         </select>
 
-        <label style={{ display: "flex", gap: 8, alignItems: "center", userSelect: "none" }}>
+        <label style={{ 
+          display: "flex", 
+          gap: 8, 
+          alignItems: "center", 
+          userSelect: "none",
+          fontSize: 14
+        }}>
           <input
             type="checkbox"
             checked={props.excludeLegendary}
@@ -176,7 +244,13 @@ export default function PokedexFilterBar(props: PokedexFilterBarProps) {
           Exclude legendary
         </label>
 
-        <label style={{ display: "flex", gap: 8, alignItems: "center", userSelect: "none" }}>
+        <label style={{ 
+          display: "flex", 
+          gap: 8, 
+          alignItems: "center", 
+          userSelect: "none",
+          fontSize: 14
+        }}>
           <input
             type="checkbox"
             checked={props.excludeSubLegendary}

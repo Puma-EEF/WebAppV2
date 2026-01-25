@@ -33,3 +33,29 @@ export function getBaseSpriteUrl(id: number) {
 export function getFusionSpriteUrl(headId: number, bodyId: number) {
   return `/sprites/fusions/${headId}.${bodyId}.png`;
 }
+
+/**
+ * Get the URL for a base Pokemon icon
+ * 
+ * @param InternalName - Pokemon's internal name
+ * @returns URL path to icon image
+ * 
+ * @example
+ * getBaseIconUrl("bulbasaur") // "/icons/bulbasaur.png"
+ */
+export function getBaseIconUrl(InternalName: string) {
+  return `/icons/${InternalName}.png`;
+}
+
+/**
+ * get the URL for a type icon
+ * 
+ * @param type - Pokemon type name
+ * @returns URL path to type icon image
+ * 
+ * @example
+ * getTypeIconUrl("Fire") // "/types/typeIcons/FireType.png"
+ */
+export function getTypeIconUrl(type: string) {
+  return `/types/typeIcons/${type}Type.png`;
+}

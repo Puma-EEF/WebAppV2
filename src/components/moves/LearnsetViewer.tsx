@@ -140,7 +140,11 @@ function Section({
 }) {
   return (
     <details open={defaultOpen} style={{ marginTop: 10 }}>
-      <summary style={{ cursor: "pointer", fontWeight: 800 }}>
+      <summary style={{ 
+        cursor: "pointer", 
+        fontWeight: 800,
+        userSelect: "none"
+      }}>
         {label} ({count})
       </summary>
       <div style={{ marginTop: 8 }}>{children}</div>
@@ -182,10 +186,10 @@ export default function LearnsetViewer({
 
   return (
     <div>
-      {title && <div style={{ fontWeight: 900, marginBottom: 6 }}>{title}</div>}
+      {title && <div style={{ fontWeight: 800, marginBottom: 6 }}>{title}</div>}
 
       {showUniqueCount && (
-        <div style={{ marginBottom: 8, opacity: 0.8 }}>
+        <div style={{ marginBottom: 8, opacity: 0.75, fontSize: 14 }}>
           Unique moves: <b>{ls.allMoves.length}</b>
         </div>
       )}

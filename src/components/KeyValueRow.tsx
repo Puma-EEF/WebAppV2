@@ -25,10 +25,10 @@ export default function KeyValueRow({
         gridTemplateColumns: "140px 1fr",
         gap: 10,
         padding: "6px 0",
-        borderBottom: "1px solid #f0f0f0",
+        borderBottom: "1px solid #ddd",
       }}
     >
-      <div style={{ fontWeight: 900, opacity: 0.75 }}>{k}</div>
+      <div style={{ fontWeight: 800, opacity: 0.75 }}>{k}</div>
       <div>{v}</div>
     </div>
   );

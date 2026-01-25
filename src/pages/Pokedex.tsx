@@ -111,13 +111,8 @@ export default function PokedexPage() {
     ]
   );
 
-  const selectedPokemon = useMemo(() => {
-    if (selectedId == null) return null;
-    return allSpecies.find((s) => s.ID === selectedId) ?? null;
-  }, [selectedId]);
-
   return (
-    <div>
+    <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
       <PokedexFilterBar
         nameQuery={nameQuery}
         setNameQuery={setNameQuery}
@@ -142,7 +137,7 @@ export default function PokedexPage() {
         currentPage="pokedex"
       />
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-        <div style={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
+        <div style={{ flex: "0 0 300px", minWidth: 0, overflow: "hidden" }}>
           <DexPanel
             filtered={filteredPokemon}
             selectedId={selectedId}
@@ -152,21 +147,21 @@ export default function PokedexPage() {
 
         <aside
           style={{
-            flex: "0 1 800px",
-            minWidth: 0,
+            flex: "0 1 700px",
+            minWidth: 20,
             overflowY: "auto",
-            marginTop: 20,
+            paddingLeft: 20,
             borderLeft: "1px solid #ddd",
           }}
         >
-          {selectedPokemon ? (
+            {selectedId !== null ? (
             <BaseInfoBox
-              selected={selectedPokemon}
+              selected={allSpecies.find((s) => s.ID === selectedId)!}
               learnsets={allLearnsets}
               moves={allMoves}
               speciesList={allSpecies}
             />
-          ) : null}
+            ) : null}
         </aside>
       </div>
     </div>

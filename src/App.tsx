@@ -9,6 +9,7 @@ import { useState } from 'react'
 import './index.css'
 
 import PokedexPage from './pages/Pokedex'
+import FusionCalculator from './pages/FusionCalculator'
 
 // Import pages
 // import Pokedex from './pages/Pokedex'
@@ -66,10 +67,7 @@ function App() {
         )}
 
         {currentPage === 'fusion' && (
-          <div className="page-placeholder">
-            <h2>Fusion Calculator (Coming Soon)</h2>
-            <p>Combine Pokémon to create powerful fusions</p>
-          </div>
+          <FusionCalculator />
         )}
 
         {currentPage === 'box' && (

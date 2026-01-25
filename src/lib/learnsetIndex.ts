@@ -34,7 +34,7 @@
 import type { Learnset } from "./types/learnset";
 
 /**
- * Build an index mapping moves to Pokemon that can learn them
+ * Build an index mapping Pokemon to moves that can learn them
  * 
  * Parses all learnset data and creates a lookup structure for efficient
  * move-based filtering. This enables "Show me all Pokemon that can learn Surf"

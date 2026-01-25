@@ -7,16 +7,12 @@
  * @module components/UiComp/BaseInfoBox
  * 
  * ## Displayed Information
- * - Pokemon sprite with fusion preview grid
+ * - Pokemon sprite with fusion preview
  * - Base stats (HP, ATK, DEF, SPA, SPD, SPE, BST)
- * - Type(s) with icons
+ * - Type(s) with icons and weaknesses
  * - All abilities (including hidden) with descriptions
  * - Evolution chain with conditions
- * - Complete learnset organized by method:
- *   - Level-up moves (with level requirements)
- *   - TM/HM moves
- *   - Tutor moves
- *   - Egg moves
+ * - Complete learnset organized by method
  * 
  * @example
  * <BaseInfoBox 
@@ -26,83 +22,86 @@
  *   speciesList={allSpecies}
  * />
  */
-
-import React, { useMemo } from "react";
-import LearnsetViewer from "../LearnsetViewer";
+import { useMemo } from "react";
 import type { Species } from "../../../lib/types/species";
 import type { Learnset } from "../../../lib/types/learnset";
 import type { Move } from "../../../lib/types/moves";
-
-import type { EvoEdge } from "../../../lib/evolutionMap";
-import type { EvoMap } from "../../../lib/evolutionMap";
-import { getForwardEvos } from "../../../lib/evolutionMap";
-import { getBaseSpriteUrl } from "../../../utils/sprites";
 import type { Ability } from "../../../lib/types/ability";
-import KeyValueRow from "../../KeyValueRow";
 import abilitiesRaw from "../../../data/abilities.json";
-import learnsetsRaw from "../../../data/learnsets.json";
+import LearnsetViewer from "../LearnsetViewer";
+import KeyValueRow from "../../KeyValueRow";
 import SpriteTile from "../../SpriteTile";
-
-
+import EvolutionLine from "../../EvolutionLine";
+import { TypeWeaknessesUi } from "../../../lib/pokedex/typeWeaknessesUi";
+import { getTypeIconUrl } from "../../../utils/sprites";
 
 const abilitiesList = abilitiesRaw as Ability[];
-const learnsetsList = learnsetsRaw as Learnset[];
-
 const abilitiesByInternal = new Map<string, Ability>(
   abilitiesList.map((a) => [a.InternalName, a])
 );
 
 interface BaseInfoBoxProps {
+  /** Selected Pokemon to display */
   selected: Species;
+  /** All available learnsets */
   learnsets: Learnset[];
+  /** All available moves */
   moves: Move[];
+  /** All available species for evolution chains */
   speciesList: Species[];
 }
+
 /**
- * Component to display ability information in a card format
- * 
- * Shows ability details including:
- * - Display name and internal name
- * - Ability description
- * 
- * Handles edge cases:
- * - Null/undefined values (shows placeholder)
- * - Missing ability data (shows error message with internal name)
- * 
- * @param internal - The internal name of the ability to display
+ * Displays ability card with name and description
  */
 function AbilityCard({ internal }: { internal: string | null | undefined }) {
-  const a = internal ? (abilitiesByInternal.get(internal) ?? null) : null;
-  if (!internal) {
+  const ability = internal ? (abilitiesByInternal.get(internal) ?? null) : null;
+  
+  if (!internal) return null;
+  
+  if (!ability) {
     return (
-      <div style={{ border: "1px solid #eee", borderRadius: 12, padding: 10, opacity: 0.75 }}>
-        —
-      </div>
-    );
-  }
-  if (!a) {
-    return (
-      <div style={{ border: "1px solid #eee", borderRadius: 12, padding: 10 }}>
-        <div style={{ fontWeight: 900 }}>{internal}</div>
-        <div style={{ fontSize: 12, opacity: 0.75 }}>Ability not found in abilities.json</div>
+      <div style={{ 
+        border: "1px solid #ddd", 
+        borderRadius: 10, 
+        padding: 10,
+        background: "white"
+      }}>
+        <div style={{ fontWeight: 800 }}>{internal}</div>
+        <div style={{ fontSize: 12, opacity: 0.75, marginTop: 4 }}>
+          Ability not found
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ border: "1px solid #eee", borderRadius: 12, padding: 10 }}>
-      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10 }}>
-        <div style={{ fontWeight: 900 }}>{a.Name}</div>
-        <div style={{ fontSize: 12, opacity: 0.75 }}>{a.InternalName}</div>
+    <div style={{ 
+      border: "1px solid #ddd", 
+      borderRadius: 10, 
+      padding: 10,
+      background: "white"
+    }}>
+      <div style={{ 
+        display: "flex", 
+        alignItems: "baseline", 
+        justifyContent: "space-between", 
+        gap: 10 
+      }}>
+        <div style={{ fontWeight: 800 }}>{ability.Name}</div>
+        <div style={{ fontSize: 12, opacity: 0.75 }}>{ability.InternalName}</div>
       </div>
-      {a.Description ? (
-        <div style={{ marginTop: 6, fontSize: 13, opacity: 0.9 }}>{a.Description}</div>
-      ) : null}
+      {ability.Description && (
+        <div style={{ marginTop: 6, fontSize: 13, opacity: 0.85 }}>
+          {ability.Description}
+        </div>
+      )}
     </div>
   );
 }
+
 /**
- * Collapsible section component using HTML details/summary elements
+ * Collapsible section wrapper
  */
 function Section({
   title,
@@ -114,8 +113,21 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <details open={defaultOpen} style={{ border: "1px solid #eee", borderRadius: 12, padding: 10 }}>
-      <summary style={{ cursor: "pointer", fontWeight: 900, listStyle: "none" }}>
+    <details 
+      open={defaultOpen} 
+      style={{ 
+        border: "1px solid #ddd", 
+        borderRadius: 10, 
+        padding: 10,
+        background: "white"
+      }}
+    >
+      <summary style={{ 
+        cursor: "pointer", 
+        fontWeight: 800, 
+        listStyle: "none",
+        userSelect: "none"
+      }}>
         {title}
       </summary>
       <div style={{ marginTop: 10 }}>{children}</div>
@@ -123,16 +135,17 @@ function Section({
   );
 }
 
-/**
- * Renders base Pokemon info box with stats, moves, abilities, and evolution
- */
-export default function BaseInfoBox({ selected, learnsets, moves, speciesList }: BaseInfoBoxProps) {
-  // Find learnset for selected Pokemon
-  const normalizedLearnset = useMemo(() => {
-    return learnsets.find((ls) => ls.InternalName === selected.InternalName);
-  }, [learnsets, selected.InternalName]);
+export default function BaseInfoBox({ 
+  selected, 
+  learnsets, 
+  moves, 
+  speciesList 
+}: BaseInfoBoxProps) {
+  const learnset = useMemo(
+    () => learnsets.find((ls) => ls.InternalName === selected.InternalName),
+    [learnsets, selected.InternalName]
+  );
 
-  // Create move lookup by internal name
   const movesByInternal = useMemo(() => {
     const map = new Map<string, Move>();
     moves.forEach((m) => map.set(m.InternalName, m));
@@ -140,27 +153,55 @@ export default function BaseInfoBox({ selected, learnsets, moves, speciesList }:
   }, [moves]);
 
   return (
-    <div>
-      {/* Pokemon header with sprite, name, and types */}
-      <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+    <div style={{ padding: "0 20px" }}>
+      {/* Header Section */}
+      <div style={{ 
+        display: "flex", 
+        gap: 12, 
+        alignItems: "center",
+        marginTop: 8,
+        marginBottom: 14
+      }}>
         <SpriteTile
           headId={selected.ID}
           bodyId={selected.ID}
           title={`#${selected.ID} ${selected.Name}`}
         />
         <div>
-          <h1 style={{ margin: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 24 }}>
             #{selected.ID} {selected.Name}
-            {selected.FormName ? ` (${selected.FormName})` : ""}
+            {selected.FormName && ` (${selected.FormName})`}
           </h1>
-          <div style={{ fontSize: 14, opacity: 0.75 }}>
-            {selected.Type1}
-            {selected.Type2 ? ` / ${selected.Type2}` : ""}
+          <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
+            <img
+              src={getTypeIconUrl(selected.Type1.toLowerCase())}
+              alt={selected.Type1}
+              title={selected.Type1}
+              style={{
+                height: 32,
+                width: 96,
+                imageRendering: "pixelated",
+              }}
+            />
+            {selected.Type2 && (
+              <img
+                src={getTypeIconUrl(selected.Type2.toLowerCase())}
+                alt={selected.Type2}
+                title={selected.Type2}
+                style={{
+                  height: 32,
+                  width: 96,
+                  imageRendering: "pixelated",
+                }}
+              />
+            )}
           </div>
         </div>
       </div>
 
-      <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
+      {/* Content Sections */}
+      <div style={{ display: "grid", gap: 10, paddingBottom: 20 }}>
+        {/* Stats Section */}
         <Section title={`Stats (BST ${selected.BaseTS})`} defaultOpen>
           <div style={{ display: "grid", gap: 8 }}>
             <KeyValueRow k="HP" v={selected.BaseHP} />
@@ -172,41 +213,68 @@ export default function BaseInfoBox({ selected, learnsets, moves, speciesList }:
             <KeyValueRow k="BST" v={selected.BaseTS} />
           </div>
         </Section>
-          <Section title="Moves" defaultOpen>
-            {!normalizedLearnset ? (
-              <div style={{ opacity: 0.75 }}>No learnset found.</div>
-            ) : (
-              <LearnsetViewer
-                learnset={normalizedLearnset}
-                movesByInternal={movesByInternal}
-                defaultOpen={{ levelUp: true }}
-              />
-            )}
-          </Section>
 
+        {/* Type Weaknesses Section */}
+        <Section title="Type Weaknesses" defaultOpen>
+          <TypeWeaknessesUi species={selected} />
+        </Section>
+
+        {/* Abilities Section */}
         <Section title="Abilities" defaultOpen>
           <div style={{ display: "grid", gap: 10 }}>
-            <div>
-              <div style={{ fontWeight: 900, marginBottom: 6, opacity: 0.8 }}>Ability 1</div>
-              <AbilityCard internal={selected.Ability1} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 900, marginBottom: 6, opacity: 0.8 }}>Ability 2</div>
-              <AbilityCard internal={selected.Ability2} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 900, marginBottom: 6, opacity: 0.8 }}>Hidden Ability 1</div>
-              <AbilityCard internal={selected.HiddenAbility1} />
-            </div>
+            {selected.Ability1 && (
+              <div>
+                <div style={{ fontWeight: 800, marginBottom: 6, opacity: 0.75, fontSize: 12 }}>
+                  Ability 1
+                </div>
+                <AbilityCard internal={selected.Ability1} />
+              </div>
+            )}
+            {selected.Ability2 && (
+              <div>
+                <div style={{ fontWeight: 800, marginBottom: 6, opacity: 0.75, fontSize: 12 }}>
+                  Ability 2
+                </div>
+                <AbilityCard internal={selected.Ability2} />
+              </div>
+            )}
+            {selected.HiddenAbility1 && (
+              <div>
+                <div style={{ fontWeight: 800, marginBottom: 6, opacity: 0.75, fontSize: 12 }}>
+                  Hidden Ability
+                </div>
+                <AbilityCard internal={selected.HiddenAbility1} />
+              </div>
+            )}
           </div>
         </Section>
 
-        <Section title="Evolution" defaultOpen>
-          <div style={{ opacity: 0.5 }}>!!TO DO EVO LINE!!</div>
+        {/* Moves Section */}
+        <Section title="Moves" defaultOpen>
+          {!learnset ? (
+            <div style={{ opacity: 0.75, fontSize: 14 }}>No learnset found.</div>
+          ) : (
+            <LearnsetViewer
+              learnset={learnset}
+              movesByInternal={movesByInternal}
+              defaultOpen={{ levelUp: true }}
+            />
+          )}
         </Section>
 
-        <Section title="Dex Entry" defaultOpen>
-          <p style={{ maxWidth: 900, marginTop: 0 }}>{selected.PokedexEntry}</p>
+        {/* Evolution Section */}
+        <Section title="Evolution" defaultOpen>
+          <EvolutionLine 
+            speciesList={speciesList} 
+            internalName={selected.InternalName} 
+          />
+        </Section>
+
+        {/* Pokedex Entry Section */}
+        <Section title="Pokedex Entry" defaultOpen>
+          <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
+            {selected.PokedexEntry}
+          </p>
         </Section>
       </div>
     </div>

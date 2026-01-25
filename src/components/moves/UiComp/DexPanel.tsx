@@ -38,8 +38,6 @@ interface PokedexProps {
   selectedId?: number | null;
   /** Callback when a Pokemon is selected */
   onSelectPokemon?: (speciesId: number) => void;
-  /** Detail panel content (typically BaseInfoBox) */
-  children?: React.ReactNode;
 }
 
 export default function DexPanel(props: PokedexProps) {
@@ -47,94 +45,109 @@ export default function DexPanel(props: PokedexProps) {
   const { filtered, selectedId, onSelectPokemon } = props;
 
   const handleSelect = (species: Species) => {
-    const key = `${species.ID}`; // fixed: removed extra }
+    const key = `${species.ID}`;
     setSelectedKey(key);
     onSelectPokemon?.(species.ID);
   };
+  
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "380px 1fr", height: "100%" }}>
-      {/* Left panel: Scrollable results list */}
-      <aside style={{ borderRight: "1px solid #ddd", padding: 12, overflow: "auto" }}>
-        <div style={{ fontSize: 12, opacity: 0.75, marginBottom: 8 }}>
-          Results: <b>{filtered.length}</b>
-        </div>
+    <div style={{ 
+      display: "flex", 
+      flexDirection: "column",
+      height: "100%",
+      padding: "0 20px"
+    }}>
+      {/* Results counter */}
+      <div style={{ 
+        fontSize: 12, 
+        opacity: 0.75, 
+        marginBottom: 8,
+        marginTop: 8
+      }}>
+        Results: <b>{filtered.length}</b>
+      </div>
 
-        <div style={{ display: "grid", gap: 6 }}>
-          {filtered.map((s) => {
-            const key = `${s.ID}`;
-            const selected = selectedKey === key;
+      {/* Scrollable Pokemon list */}
+      <div style={{ 
+        display: "grid", 
+        gap: 6,
+        overflowY: "auto",
+        paddingBottom: 20
+      }}>
+        {filtered.map((s) => {
+          const key = `${s.ID}`;
+          const selected = selectedKey === key;
 
-            return (
-              <div key={key} style={{ position: "relative" }}>
-                {/* Pokemon selection button */}
+          return (
+            <div key={key} style={{ position: "relative" }}>
+              {/* Pokemon selection button */}
+              <button
+                type="button"
+                onClick={() => handleSelect(s)}
+                style={{
+                  width: "100%",
+                  textAlign: "left",
+                  padding: 10,
+                  paddingRight: props.onAddToBox ? 52 : 10,
+                  border: "1px solid #ddd",
+                  borderRadius: 10,
+                  background: selected ? "#f3f3f3" : "white",
+                  cursor: "pointer",
+                  boxSizing: "border-box",
+                }}
+              >
+                <div style={{ fontWeight: 800 }}>
+                  #{s.ID} {s.Name}
+                  {s.FormName ? ` (${s.FormName})` : ""}
+                </div>
+                <div style={{ fontSize: 12, opacity: 0.75 }}>
+                  {s.Type1}
+                  {s.Type2 ? ` / ${s.Type2}` : ""}
+                </div>
+              </button>
+
+              {/* Pokeball button - adds Pokemon to box when clicked */}
+              {props.onAddToBox ? (
                 <button
                   type="button"
-                  onClick={() => handleSelect(s)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    props.onAddToBox?.(s.ID);
+                  }}
+                  title="Add to box"
+                  aria-label="Add to box"
                   style={{
-                    width: "100%",
-                    textAlign: "left",
-                    padding: 10,
-                    paddingRight: props.onAddToBox ? 52 : 10,
-                    border: "1px solid #ddd",
+                    position: "absolute",
+                    right: 10,
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    width: 34,
+                    height: 34,
                     borderRadius: 10,
-                    background: selected ? "#f3f3f3" : "white",
+                    border: "1px solid #ddd",
+                    background: "white",
                     cursor: "pointer",
-                    boxSizing: "border-box",
+                    display: "grid",
+                    placeItems: "center",
+                    padding: 0,
                   }}
                 >
-                  <div style={{ fontWeight: 800 }}>
-                    #{s.ID} {s.Name}
-                    {s.FormName ? ` (${s.FormName})` : ""}
-                  </div>
-                  <div style={{ fontSize: 12, opacity: 0.75 }}>
-                    {s.Type1}
-                    {s.Type2 ? ` / ${s.Type2}` : ""}
-                  </div>
-                </button>
-
-                {/* Pokeball button - adds Pokemon to box when clicked */}
-                {props.onAddToBox ? (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      props.onAddToBox?.(s.ID);
-                    }}
-                    title="Add to box"
-                    aria-label="Add to box"
+                  <img
+                    src="/types/POKEBALL.png"
+                    alt=""
                     style={{
-                      position: "absolute",
-                      right: 10,
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      width: 34,
-                      height: 34,
-                      borderRadius: 10,
-                      border: "1px solid #ddd",
-                      background: "white",
-                      cursor: "pointer",
-                      display: "grid",
-                      placeItems: "center",
-                      padding: 0,
+                      width: 20,
+                      height: 20,
+                      imageRendering: "pixelated",
+                      display: "block",
                     }}
-                  >
-                    <img
-                      src="/types/POKEBALL.png"
-                      alt=""
-                      style={{
-                        width: 20,
-                        height: 20,
-                        imageRendering: "pixelated",
-                        display: "block",
-                      }}
-                    />
-                  </button>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      </aside>
+                  />
+                </button>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
