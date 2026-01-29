@@ -10,6 +10,7 @@ import './index.css'
 
 import PokedexPage from './pages/Pokedex'
 import FusionCalculator from './pages/FusionCalculator'
+import BoxPage from './pages/BoxPage'
 
 // Import pages
 // import Pokedex from './pages/Pokedex'
@@ -71,10 +72,7 @@ function App() {
         )}
 
         {currentPage === 'box' && (
-          <div className="page-placeholder">
-            <h2>Box Storage (Coming Soon)</h2>
-            <p>Manage your Pokémon collection</p>
-          </div>
+          <BoxPage />
         )}
 
         {currentPage === 'team' && (

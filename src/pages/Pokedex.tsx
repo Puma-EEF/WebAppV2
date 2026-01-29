@@ -53,9 +53,9 @@ import type { Learnset } from "../lib/types/learnset";
 import BaseInfoBox from "../components/moves/UiComp/BaseInfoBox";
 
 const allSpecies = speciesRaw as Species[];
-const allMoves = movesRaw as Move[];
-const allAbilities = abilitiesRaw as Ability[];
-const allLearnsets = learnsetsRaw as Learnset[];
+export const allMoves = movesRaw as Move[];
+export const allAbilities = abilitiesRaw as Ability[];
+export const allLearnsets = learnsetsRaw as Learnset[];
 
 export default function PokedexPage() {
   // Filter state

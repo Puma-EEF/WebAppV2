@@ -26,7 +26,7 @@
  * @see NATURE_EFFECTS - Complete nature modifier table
  */
 
-import type { IVs, NatureId } from "./types/box";
+import type { IVs, NatureId } from "./BoxMonType";
 
 type StatKey = "atk" | "def" | "spa" | "spd" | "spe";
 

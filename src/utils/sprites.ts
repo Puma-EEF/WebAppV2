@@ -59,3 +59,16 @@ export function getBaseIconUrl(InternalName: string) {
 export function getTypeIconUrl(type: string) {
   return `/types/typeIcons/${type}Type.png`;
 }
+
+/**
+ * get the URL for a small type icon
+ * 
+ * @param type - Pokemon type name
+ * @returns URL path to type icon image
+ * 
+ * @example
+ * getSmallTypeIconUrl("Fire") // "/types/typeIconsSmall/FireIconSmall.png"
+ */
+export function getSmallTypeIconUrl(type: string) {
+  return `/types/typeIconsSmall/${type}IconSmall.png`;
+}

@@ -51,7 +51,7 @@ import type { Move } from "../../../lib/types/moves";
 import type { PokedexFiltersState, SortBy, SortDir } from "../../../lib/types/pokedexFilters";
 
 type PokedexFilterBarProps = PokedexFiltersState & {
-  currentPage?: "pokedex" | "boxPage" | "teamPage";
+  currentPage?: "pokedex" | "box" | "teamPage";
 };
 
 const speciesList = speciesRaw as Species[];
