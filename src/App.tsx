@@ -3,6 +3,29 @@
  * 
  * Root component for the Pokemon Infinite Fusion web application.
  * Provides navigation and routing to various app features.
+ * 
+ * @module App
+ * 
+ * ## Page Navigation
+ * Simple state-based routing using a page discriminator:
+ * - **home:** Welcome page with feature cards
+ * - **pokedex:** Browse all Pokemon with advanced filtering
+ * - **fusion:** Calculate fusion stats and view fusion sprites
+ * - **box:** Store and organize Pokemon collection
+ * - **team:** Team builder (coming soon)
+ * 
+ * ## Features Overview
+ * - **Pokedex (501 Pokemon):** Complete species browser with stats, moves, evolutions
+ * - **Fusion Calculator:** Preview fusions with calculated stats and combined movesets
+ * - **Box Storage:** localStorage-backed Pokemon storage system
+ * - **Team Builder:** Planned feature for team composition analysis
+ * 
+ * ## Why Simple Routing?
+ * Uses local state instead of React Router for:
+ * - Zero dependencies
+ * - Simpler state management
+ * - No URL concerns for single-page app
+ * - Easy conditional rendering logic
  */
 
 import { useState } from 'react'
@@ -12,12 +35,7 @@ import PokedexPage from './pages/Pokedex'
 import FusionCalculator from './pages/FusionCalculator'
 import BoxPage from './pages/BoxPage'
 
-// Import pages
-// import Pokedex from './pages/Pokedex'
-// import FusionCalculator from './pages/FusionCalculator'
-// import TeamPage from './pages/TeamPage'
-// import BoxPage from './pages/BoxPage'
-
+/** Page discriminator type for navigation state */
 type Page = 'home' | 'pokedex' | 'fusion' | 'team' | 'box'
 
 function App() {

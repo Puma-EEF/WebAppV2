@@ -26,17 +26,44 @@ const allAbilities = abilitiesRaw as Ability[];
 const allLearnsets = learnsetsRaw as Learnset[];
 
 /**
- * BoxPage
- *
- * Displays the user's current box and a filtered Pokedex browser.
- * - Left: DexPanel with filtering controls (via `PokedexFilterBar`).
- * - Right: Active box contents rendered as icons.
- *
- * Uses `useBoxes` for persistent box state and `createPokedexFilterEngine`
- * to filter/paginate species lists.
+ * Box Storage Page Component
+ * 
+ * Main interface for Pokemon box management with integrated Pokedex browsing.
+ * Combines box storage with full filtering capabilities for easy Pokemon addition.
+ * 
+ * @module pages/BoxPage
+ * 
+ * ## Page Layout
+ * **Two-column design:**
+ * - **Left:** Filterable Pokedex panel with "Add to Box" buttons
+ * - **Right:** Current box contents displayed as icons
+ * 
+ * ## User Flow
+ * 1. User browses/filters Pokemon in left panel
+ * 2. Clicks Pokeball button next to desired Pokemon
+ * 3. Pokemon is added to active box
+ * 4. Box icons update to show new Pokemon
+ * 
+ * ## State Management
+ * - **Filter state:** Controlled by PokedexFilterBar
+ * - **Box state:** Managed by useBoxes hook (auto-persisted)
+ * - **Selection:** Tracks currently viewed Pokemon
+ * 
+ * ## Filter Integration
+ * Supports two filter targets:
+ * - **Pokedex:** Filter all 501+ Pokemon
+ * - **Box:** Filter Pokemon already in the box
+ * 
+ * The filter target can be toggled in the FilterBar, allowing users to
+ * search within their collection or browse the full Pokedex.
+ * 
+ * ## Auto-initialization
+ * Creates a default box ("My Box") on first load if none exist.
  */
 export default function BoxPage() {
-  // Filter state (controlled by PokedexFilterBar)
+  // === Filter State ===
+  // All filter criteria controlled by PokedexFilterBar component
+  // These values determine which Pokemon are shown in the DexPanel
   const [nameQuery, setNameQuery] = useState("");
   const [typeA, setTypeA] = useState("ANY");
   const [typeB, setTypeB] = useState("NONE");
@@ -47,12 +74,19 @@ export default function BoxPage() {
   const [excludeLegendary, setExcludeLegendary] = useState(false);
   const [excludeSubLegendary, setExcludeSubLegendary] = useState(false);
   const [filterTarget, setFilterTarget] = useState<"pokedex" | "box">("pokedex");
-  // Box management hook: provides saved boxes and mutation helpers
+  
+  // === Box Management ===
+  // Hook provides: boxes array, addMon/removeMon functions, createBox
+  // All changes automatically persisted to localStorage
   const { boxes, addMon, createBox } = useBoxes();
-  // Currently selected Pokedex species ID in the DexPanel
+  
+  // === UI Selection State ===
+  // Tracks which Pokemon is currently selected for detail view
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  // Ensure at least one box exists on mount - creates a default box if none
+  // === Initialization ===
+  // Ensure at least one box exists on mount
+  // Creates default "My Box" if user has no boxes yet
   useEffect(() => {
     if (boxes.length === 0) {
       createBox("My Box");
@@ -61,8 +95,9 @@ export default function BoxPage() {
 
   const activeBoxId = boxes[0]?.id;
 
-  // Create the filter engine once. It uses moves/abilities/learnsets
-  // data to support text and move-based filtering.
+  // === Filter Engine ===
+  // Build filter engine once on mount with all game data
+  // The engine provides optimized filtering with move/ability lookup indices
   const filterEngine = useMemo(
     () =>
       createPokedexFilterEngine({
@@ -73,8 +108,15 @@ export default function BoxPage() {
     []
   );
 
-  // Add a species to the active box. Uses `createBaseBoxMon` to create
-  // a minimal BoxMon record and then calls `addMon` from `useBoxes`.
+  // === Add to Box Handler ===
+  /**
+   * Handle adding a Pokemon to the active box
+   * 
+   * Creates a BaseBoxMon with default values (Hardy nature, 0 IVs)
+   * and adds it to the first box in the list.
+   * 
+   * @param speciesId - National Pokedex number of Pokemon to add
+   */
   const handleAddToBox = useCallback((speciesId: number) => {
     console.log('handleAddToBox called with:', speciesId, 'activeBoxId:', activeBoxId);
     if (!activeBoxId) {
@@ -92,8 +134,13 @@ export default function BoxPage() {
   // Debug: render-time info about handler availability
   console.log('BoxPage render - handleAddToBox:', typeof handleAddToBox, 'activeBoxId:', activeBoxId);
 
-  // Build an array of `Species` objects that are present in the active box.
-  // We only map BASE mons to their species entries; FUSION mons are skipped.
+  // === Derived State ===
+  /**
+   * Extract Species objects for Pokemon in the active box
+   * 
+   * Converts BoxMon storage format (just IDs) into full Species objects
+   * for filtering. Only includes BASE mons (fusions skipped for now).
+   */
   const boxSpecies = useMemo(() => {
     if (!boxes[0]) return [];
     return boxes[0].mons
@@ -102,8 +149,12 @@ export default function BoxPage() {
       .filter((s): s is Species => s !== undefined);
   }, [boxes]);
 
-  // Apply the active filters to either the full Pokedex or the box species
-  // depending on `filterTarget`. The engine returns an array of Species.
+  /**
+   * Apply active filters to get displayed Pokemon
+   * 
+   * Filters either full Pokedex or box contents based on filterTarget.
+   * Re-runs whenever filter criteria or source data changes.
+   */
   const filteredPokemon = useMemo(() => {
     const sourceSpecies = filterTarget === "box" ? boxSpecies : allSpecies;
     return filterEngine.apply(sourceSpecies, {

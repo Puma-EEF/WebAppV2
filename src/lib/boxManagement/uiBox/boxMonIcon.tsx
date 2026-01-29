@@ -1,37 +1,65 @@
 /**
- * UI: boxMonIcon
- *
- * Small presentational component for rendering a BoxMon's icon, name
- * and (optionally) small metadata such as type icons or rarity.
- *
- * This file currently contains documentation only; the component should
- * accept minimal props like `{ species, size, showTypes }` when implemented.
- *
- * Example props (suggested):
- * - `species`: Species object or minimal { InternalName, Name }
- * - `size`: number (px) for the icon
- * - `showTypes`: boolean to render small type badges
+ * Box Mon Icon Component
+ * \n * Presentational component for rendering a Pokemon icon in box grid views.
+ * Displays sprite, name, type badges, and filter state with visual feedback.
+ * 
+ * @module lib/boxManagement/uiBox/boxMonIcon
+ * 
+ * ## Visual Elements
+ * - Pokemon name (text label)
+ * - Icon sprite (from InternalName)
+ * - Type badges (up to 2 types shown)
+ * - Filter state (dimmed/grayed when filtered out)
+ * 
+ * ## Filter Feedback
+ * When a Pokemon doesn't match active filters:
+ * - Opacity reduced to 30%
+ * - Grayscale filter applied
+ * - Still visible but clearly inactive
+ * 
+ * This helps users see their full collection while understanding
+ * which Pokemon match current filter criteria.
+ * 
+ * @example
+ * <BoxMonIcon
+ *   mon={boxMon}
+ *   species={bulbasaur}
+ *   types={["GRASS", "POISON"]}
+ *   matchesFilter={true}
+ *   size={48}
+ *   onClick={() => selectPokemon(mon.monId)}
+ * />
  */
 
 import { getBaseIconUrl, getSmallTypeIconUrl } from "../../../utils/sprites";
 import type { BoxMon } from "../BoxMonType";
 
+/**
+ * Component props for BoxMonIcon
+ */
 type Props = {
+    /** The BoxMon instance to render */
     mon: BoxMon;
+    /** Species data containing display name and internal name */
     species: { InternalName: string; Name: string };
+    /** Optional array of type strings (null/undefined values filtered out) */
     types?: Array<string | null | undefined>;
+    /** Whether this Pokemon matches current filter criteria */
     matchesFilter: boolean;
+    /** Icon size in pixels (default: 40) */
     size?: number;
+    /** Optional click handler for selection */
     onClick?: () => void;
 };
 
 /**
- * Presentational component rendering a BoxMon icon + name.
- * Kept intentionally small and dependency-free so it can be used
- * in lists without extra layout assumptions.
+ * Box Mon Icon - Grid Cell Component
+ * 
+ * Renders a single Pokemon as a compact icon for box grid display.
+ * Handles filter state visually with opacity and grayscale effects.
  */
 export function BoxMonIcon({ mon, species, types = [], matchesFilter, size = 40, onClick }: Props) {
-    // normalize types: remove null/undefined/empty and cap to 2
+    // Normalize types: remove null/undefined/empty strings and cap to 2 types max
   const normTypes = types
     .filter((t): t is string => typeof t === "string" && t.trim().length > 0)
     .slice(0, 2);

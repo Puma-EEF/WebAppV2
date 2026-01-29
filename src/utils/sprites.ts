@@ -1,10 +1,37 @@
 /**
  * Sprite URL Utilities
  * 
- * Helper functions for constructing sprite image paths.
- * Centralizes sprite path logic for easy maintenance.
+ * Centralized sprite path construction for all image assets.
+ * Provides consistent URL generation for Pokemon sprites, icons, and type badges.
  * 
  * @module utils/sprites
+ * 
+ * ## Asset Organization
+ * 
+ * **Sprite Directories:**
+ * - `/sprites/base/` - Individual Pokemon sprites (96×96px)
+ * - `/sprites/fusions/` - Fusion sprites (named as headId.bodyId.png)
+ * - `/spriteless/` - Sprite sheets for efficient fusion rendering
+ * 
+ * **Icon Directories:**
+ * - `/icons/` - Small Pokemon icons for list views (32×32px)
+ * - `/types/typeIcons/` - Large type badges (96×32px)
+ * - `/types/typeIconsSmall/` - Small type badges (14×14px)
+ * 
+ * ## Centralization Benefits
+ * - Single point of change for path structure
+ * - Type-safe URL generation
+ * - Easy to update if asset organization changes
+ * - Clear documentation of expected asset locations
+ * 
+ * ## Usage
+ * Import functions individually to avoid unused code:
+ * ```tsx
+ * import { getBaseSpriteUrl, getTypeIconUrl } from "@/utils/sprites";
+ * 
+ * <img src={getBaseSpriteUrl(1)} alt="Bulbasaur" />
+ * <img src={getTypeIconUrl("grass")} alt="Grass Type" />
+ * ```
  */
 
 /**
