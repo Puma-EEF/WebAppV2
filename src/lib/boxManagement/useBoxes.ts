@@ -99,6 +99,17 @@ export function useBoxes() {
       },
 
       /**
+       * Delete a box by its ID
+       * @param boxId - ID of the box to delete
+       */  
+      deleteBox(boxId: string) {
+        setState((s) => ({
+          ...s,
+          boxes: s.boxes.filter((b) => b.id !== boxId),
+        }));
+      },
+
+      /**
        * Add a Pokemon to a box
        * @param boxId - ID of the target box
        * @param mon - BoxMon object to add (BaseBoxMon or FusionBoxMon)
@@ -128,3 +139,4 @@ export function useBoxes() {
 
   return api;
 }
+

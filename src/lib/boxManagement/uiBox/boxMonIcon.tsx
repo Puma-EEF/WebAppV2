@@ -58,7 +58,7 @@ type Props = {
  * Renders a single Pokemon as a compact icon for box grid display.
  * Handles filter state visually with opacity and grayscale effects.
  */
-export function BoxMonIcon({ mon, species, types = [], matchesFilter, size = 40, onClick }: Props) {
+export function BoxBaseMonIcon({ mon, species, types = [], matchesFilter, size = 40, onClick }: Props) {
     // Normalize types: remove null/undefined/empty strings and cap to 2 types max
   const normTypes = types
     .filter((t): t is string => typeof t === "string" && t.trim().length > 0)
